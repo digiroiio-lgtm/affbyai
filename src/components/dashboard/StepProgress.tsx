@@ -54,7 +54,7 @@ export default function StepProgress({ currentStep }: StepProgressProps) {
                 <p className={`text-xs font-semibold ${isCurrent ? 'text-purple-700' : isCompleted ? 'text-gray-700' : 'text-gray-400'}`}>
                   {step.label}
                 </p>
-                <p className="text-xs text-gray-400 mt-0.5 max-w-16 leading-tight">{step.description}</p>
+                <p className="text-xs text-gray-400 mt-0.5 max-w-24 leading-tight">{step.description}</p>
               </div>
             </div>
           )

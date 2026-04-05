@@ -11,6 +11,9 @@ import { KeywordData, Page, PageContent, SEOData, Site } from '@/lib/types'
 type WizardStep = 1 | 2 | 3 | 4 | 5
 
 function generateId() {
+  if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+    return crypto.randomUUID()
+  }
   return Math.random().toString(36).slice(2, 11)
 }
 
@@ -174,7 +177,7 @@ export default function NewSitePage() {
               <div>
                 <h2 className="text-2xl font-bold text-gray-900">Keyword Research Results</h2>
                 <p className="text-gray-500 mt-1">
-                  AI generated <span className="font-semibold text-purple-700">{keywordData.long_tail.length} keywords</span> for &ldquo;{keyword}&rdquo;
+                  AI generated <span className="font-semibold text-purple-700">{keywordData.long_tail.length} keywords</span> for &quot;{keyword}&quot;
                 </p>
               </div>
 
