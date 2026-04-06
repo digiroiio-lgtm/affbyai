@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AffByAI — AI Affiliate Site Builder
+
+Build fully-structured affiliate SEO websites from a single keyword input, powered by AI.
+
+## Features
+
+- 🔍 **AI Keyword Research** — 100+ long-tail keywords, topic clusters, buyer intent & FAQ sets
+- 🏗️ **Site Architecture** — Pillar pages, supporting articles, and blog hierarchy generated automatically
+- ✍️ **AI Content Writing** — Full articles with H1/H2 headings, comparison tables, and FAQ sections
+- 🔗 **Affiliate CTAs** — Pre-built call-to-action blocks for Amazon, ClickBank, CJ Affiliate, Impact, ShareASale
+- 📧 **Email Capture** — Opt-in blocks wired to Mailchimp, ConvertKit, SendGrid, or Beehiiv
+- 📊 **Technical SEO** — XML sitemap, robots.txt, meta tags, JSON-LD schema, Open Graph tags
+- 🚀 **One-Click Deploy** — Deploy to Vercel with a single click
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+```bash
+cp .env.example .env.local
+```
+
+Edit `.env.local` and fill in your keys:
+
+| Variable | Description |
+|---|---|
+| `OPENAI_API_KEY` | OpenAI API key for AI generation (optional — mock data used without it) |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL (optional) |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key (optional) |
+
+> **Note:** The app works fully without any API keys using built-in mock data — great for demos.
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+```
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The easiest way to deploy is with [Vercel](https://vercel.com):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/digiroiio-lgtm/affbyai)
+
+1. Click **Deploy with Vercel** above (or import the repo at [vercel.com/new](https://vercel.com/new))
+2. Add your environment variables in the Vercel dashboard (all optional for demo mode)
+3. Click **Deploy** — your site will be live in under a minute
+
+### Environment variables on Vercel
+
+In your Vercel project settings → Environment Variables, add:
+
+- `OPENAI_API_KEY` (optional)
+- `NEXT_PUBLIC_SUPABASE_URL` (optional)
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (optional)
+
+## Pricing
+
+| Plan | Price | Sites |
+|---|---|---|
+| Starter | $29/month | 3 sites |
+| Pro | $79/month | 20 sites |
+| Agency | $199/month | Unlimited |
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org) — App Router
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS 4](https://tailwindcss.com)
+- [OpenAI API](https://platform.openai.com)
+- [Supabase](https://supabase.com) (optional)

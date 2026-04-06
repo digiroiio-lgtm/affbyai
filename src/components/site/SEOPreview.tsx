@@ -5,7 +5,7 @@ interface SEOPreviewProps {
   keyword: string
 }
 
-export default function SEOPreview({ seo, keyword }: SEOPreviewProps) {
+export default function SEOPreview({ seo }: SEOPreviewProps) {
   const firstPage = seo.pages?.[0]
 
   return (

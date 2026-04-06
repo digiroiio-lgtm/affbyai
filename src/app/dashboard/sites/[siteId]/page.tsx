@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { startTransition, useEffect, useState } from 'react'
 import { useParams, useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { Site } from '@/lib/types'
@@ -28,7 +28,7 @@ export default function SiteDetailPage() {
     if (stored) {
       const sites: Site[] = JSON.parse(stored)
       const found = sites.find((s) => s.id === siteId)
-      if (found) setSite(found)
+      if (found) startTransition(() => setSite(found))
       else router.push('/dashboard')
     } else {
       router.push('/dashboard')

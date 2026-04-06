@@ -1,19 +1,20 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import SiteCard from '@/components/dashboard/SiteCard'
 import { Site } from '@/lib/types'
 
 export default function DashboardPage() {
-  const [sites, setSites] = useState<Site[]>([])
-
-  useEffect(() => {
-    const stored = localStorage.getItem('affbyai_sites')
-    if (stored) {
-      setSites(JSON.parse(stored))
+  const [sites] = useState<Site[]>(() => {
+    if (typeof window === 'undefined') return []
+    try {
+      const stored = localStorage.getItem('affbyai_sites')
+      return stored ? (JSON.parse(stored) as Site[]) : []
+    } catch {
+      return []
     }
-  }, [])
+  })
 
   return (
     <div className="min-h-screen bg-gray-50">
